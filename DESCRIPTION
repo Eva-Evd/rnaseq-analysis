@@ -1,8 +1,10 @@
 Package: rnaseqEnrichment
 Title: RNA-seq Differential Expression and Enrichment Analysis
 Version: 0.1.0
-Authors@R: c(person('Eva', 'Evd', role = c('aut', 'cre'), email = 'a24evaev@student.his.se'),
-person("Bogna", "Michalowska", role = c("aut", "cre"), email = "a26bogja@student.his.se")
+Authors@R: c(
+    person('Eva', 'Evd', role = c('aut', 'cre'), email = 'a24evaev@student.his.se'),
+    person('Bogna', 'Michalowska', role = 'aut', email = 'a26bogja@student.his.se')
+  )
 Description: Provides functions for RNA-seq data import, filtering, differential expression analysis, gene enrichment analysis, visualization and Excel export.
 License: MIT + file LICENSE
 Encoding: UTF-8
