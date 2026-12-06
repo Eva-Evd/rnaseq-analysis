@@ -1,7 +1,10 @@
 #' Find differentially expressed genes (carcinoma vs normal)
 #'
-#' Uses edgeR to compare two groups of samples. If the samples come from the
-#' same individuals (paired design), the individual is included in the model.
+#' @description
+#' Tests for differential expression with edgeR's quasi-likelihood method.
+#' If the samples come from the same individuals (paired design), the
+#' individual is included in the model. Genes are then filtered on FDR and
+#' absolute log2 fold change.
 #'
 #' @param y A DGEList returned by `filter_counts()`.
 #' @param group_col Name of the sample table column with the tissue type
@@ -12,9 +15,21 @@
 #'   positive log2 fold change means higher expression in the other group.
 #' @param fdr FDR cutoff for significant genes (default 0.05).
 #' @param lfc Absolute log2 fold change cutoff (default 1).
+#' 
 #' @return A list with `all` (results for every gene) and `degs` (only the
 #'   genes passing both cutoffs). Both are data frames with a `gene` column.
+#' 
 #' @export
+#' 
+#' @examples
+#' counts_file <- system.file("extdata", "E-MTAB-2523.counts.txt",
+#'                            package = "rnaseqEnrichment")
+#' sample_file <- system.file("extdata", "E-MTAB-2523_sample table.txt",
+#'                            package = "rnaseqEnrichment")
+#' d <- load_counts(counts_file, sample_file)
+#' y <- filter_counts(d, group_col = "disease")
+#' res <- run_deg(y, group_col = "disease", patient_col = "individual")
+#' head(res$degs)
 run_deg <- function(y, group_col, patient_col, ref_level = "normal",
                     fdr = 0.05, lfc = 1) {
   if (!all(c(group_col, patient_col) %in% colnames(y$samples))) {
