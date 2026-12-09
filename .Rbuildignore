@@ -1,0 +1,7 @@
+^data$
+^results$
+^rnaseqEnrichment\.Rcheck$
+^rnaseqEnrichment_.*\.tar\.gz$
+^tests$
+^USER_MANUAL\.Rmd$
+^USER_MANUAL \(Copy.*\)\.html$
