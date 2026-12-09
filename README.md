@@ -1,70 +1,87 @@
-# RNA-seq Differential Gene Expression and Enrichment Analysis
+# rnaseqEnrichment
+
+RNA-seq differential expression and functional enrichment analysis in R.
 
 ## Project Overview
 
-This project focuses on importing and analyzing RNA-sequencing (RNA-seq) count data in R, using the E-MTAB-2523 dataset as a case study.
+`rnaseqEnrichment` is an R package for analyzing RNA-sequencing (RNA-seq) count data. It provides functions for data import, low-expression filtering, differential gene expression analysis, functional enrichment, visualization, and Excel export.
 
-The dataset contains partially paired samples from colorectal carcinoma tissue and healthy control tissue.
+The package was developed using the E-MTAB-2523 dataset as a case study, which contains partially paired colorectal carcinoma and healthy control tissue samples.
 
-The main objective is to identify differentially expressed genes between carcinoma and normal samples and investigate their biological functions and associated pathways.
+The main objective is to identify differentially expressed genes (DEGs) and investigate their associated biological processes and pathways.
 
-## Objectives
+## Features
 
-### 1. Import and Filter RNA-seq Data
+### 1. Data Import and Filtering
 
-- Import RNA-seq count data into R.
-- Import and inspect the corresponding sample metadata.
-- Perform filtering to remove low-expressed genes.
+- Import RNA-seq count data and sample metadata.
+- Filter genes with low expression using edgeR.
 
-### 2. Differential Gene Expression Analysis
+### 2. Differential Expression Analysis
 
-- Perform statistical analysis to identify differentially expressed genes between colorectal carcinoma and normal tissue.
-- Apply false discovery rate (FDR) and log2 fold change thresholds to identify significant genes.
+- Identify differentially expressed genes using edgeR.
+- Account for partially paired samples using patient information.
+- Apply false discovery rate (FDR) and log2 fold-change thresholds.
 
 ### 3. Functional Enrichment Analysis
 
-Perform over-representation analysis using the `clusterProfiler` R package.
+Perform over-representation analysis using clusterProfiler:
 
-- Gene Ontology (GO) enrichment analysis using `enrichGO`.
-- KEGG pathway enrichment analysis using `enrichKEGG`.
-- Convert gene identifiers from SYMBOL to ENTREZID using `bitr` for KEGG analysis.
+- Gene Ontology (GO) enrichment analysis with `enrichGO`.
+- KEGG pathway enrichment analysis with `enrichKEGG`.
+- Convert gene identifiers from SYMBOL to ENTREZID for KEGG analysis.
 
-Alternatively, gene set enrichment analysis (GSEA) can be performed using `gseGO` and `gseKEGG`.
+### 4. Visualization and Export
 
-### 4. Data Export and Visualization
+- Visualize GO and KEGG enrichment results using dot plots.
+- Visualize GO relationships using `cnetplot` and `treeplot`.
+- Calculate term similarity with `pairwise_termsim` for tree plot visualization.
+- Export differential expression and enrichment results to Excel.
 
-- Export the differentially expressed gene table to Excel.
-- Visualize enrichment results using:
-  - `cnetplot`
-  - `dotplot`
-  - `treeplot`
-- Calculate term similarity using `pairwise_termsim` for treeplot visualization.
+## Package Functions
+
+| Function | Description |
+|---|---|
+| `load_counts()` | Imports count data and sample metadata. |
+| `filter_counts()` | Removes genes with low expression. |
+| `run_deg()` | Performs differential expression analysis. |
+| `run_go_enrichment()` | Performs GO over-representation analysis. |
+| `run_kegg_enrichment()` | Performs KEGG pathway over-representation analysis. |
+| `plot_go_dotplot()` | Creates a GO enrichment dot plot. |
+| `plot_kegg_dotplot()` | Creates a KEGG enrichment dot plot. |
+| `plot_go_cnet()` | Creates a GO category-gene network plot. |
+| `plot_go_tree()` | Creates a GO term similarity tree plot. |
+| `export_results()` | Exports analysis results to an Excel workbook. |
+
+## Requirements
+
+The package requires R (version 4.3.0 or later) and the following packages:
+
+- `edgeR`
+- `clusterProfiler`
+- `enrichplot`
+- `org.Hs.eg.db`
+- `openxlsx`
+
+These dependencies are declared in `DESCRIPTION`.
 
 ## Dataset
 
 **Dataset:** E-MTAB-2523
 
-**Source:** Seminar materials available through Canvas.
+The dataset contains RNA-seq count data and corresponding sample metadata for colorectal carcinoma and healthy control tissue samples.
 
-The dataset includes RNA-seq count data and a corresponding sample table containing colorectal carcinoma and healthy control tissue samples.
+The dataset was provided through the course seminar materials. It is used as a case study and is not included in the package archive.
 
-## Tools and R Packages
+## User Manual
 
-- R
-- RStudio
-- Bioconductor
-- clusterProfiler
-- DESeq2
-- org.Hs.eg.db
-- AnnotationDbi
-- readxl
-- writexl
-- ggplot2
+See [`USER_MANUAL.html`](USER_MANUAL.html) for installation guidance, function descriptions, and a worked example using E-MTAB-2523.
+
+## Authors
+
+- Eva Evdokimova
+- Bogna Michalowska
 
 ## Project Status
 
-In progress.
-
-## Author
-
-Eva Evdokimova
+Version 0.1.0 initial package implementation.
