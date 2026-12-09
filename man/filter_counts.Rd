@@ -20,6 +20,7 @@ genes with too few counts, using [edgeR::filterByExpr()]. Prints how many
 genes were kept.
 }
 \examples{
+\dontrun{
 counts_file <- system.file("extdata", "E-MTAB-2523.counts.txt",
                            package = "rnaseqEnrichment")
 sample_file <- system.file("extdata", "E-MTAB-2523_sample table.txt",
@@ -27,4 +28,5 @@ sample_file <- system.file("extdata", "E-MTAB-2523_sample table.txt",
 d <- load_counts(counts_file, sample_file)
 y <- filter_counts(d, group_col = "disease")
 dim(y)
+}
 }

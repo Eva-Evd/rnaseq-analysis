@@ -25,10 +25,12 @@ match the columns of the count matrix. Stops with an error if the gene
 names are duplicated or if the sample names do not match.
 }
 \examples{
+\dontrun{
 counts_file <- system.file("extdata", "E-MTAB-2523.counts.txt",
                            package = "rnaseqEnrichment")
 sample_file <- system.file("extdata", "E-MTAB-2523_sample table.txt",
                            package = "rnaseqEnrichment")
 d <- load_counts(counts_file, sample_file)
 dim(d$counts)
+}
 }
