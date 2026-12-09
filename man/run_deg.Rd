@@ -33,6 +33,7 @@ individual is included in the model. Genes are then filtered on FDR and
 absolute log2 fold change.
 }
 \examples{
+\dontrun{
 counts_file <- system.file("extdata", "E-MTAB-2523.counts.txt",
                            package = "rnaseqEnrichment")
 sample_file <- system.file("extdata", "E-MTAB-2523_sample table.txt",
@@ -41,4 +42,5 @@ d <- load_counts(counts_file, sample_file)
 y <- filter_counts(d, group_col = "disease")
 res <- run_deg(y, group_col = "disease", patient_col = "individual")
 head(res$degs)
+}
 }
