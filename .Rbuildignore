@@ -5,3 +5,6 @@
 ^tests$
 ^USER_MANUAL\.Rmd$
 ^USER_MANUAL \(Copy.*\)\.html$
+^\.RData$
+^\.Rhistory$
+^Dockerfile$
